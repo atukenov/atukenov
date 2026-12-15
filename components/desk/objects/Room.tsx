@@ -1,7 +1,9 @@
 "use client";
 
 import { RoundedBox } from "@react-three/drei";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
+import { CanvasTexture, SRGBColorSpace, type Texture } from "three";
+import { paintSamuraiMat } from "./samuraiMat";
 import { deskActions, useDesk } from "../store";
 import { NEON, useHotspot } from "./common";
 
@@ -12,6 +14,15 @@ export default function Room({ switchLabel }: { switchLabel: string }) {
   const roomLights = useDesk((s) => s.roomLights);
   const onSwitch = useCallback(() => deskActions.toggleRoomLights(), []);
   const switchHot = useHotspot(switchLabel, onSwitch);
+  const mat = useMemo(() => {
+    if (typeof document === "undefined") return null;
+    const c = document.createElement("canvas");
+    paintSamuraiMat(c);
+    const tex = new CanvasTexture(c);
+    tex.colorSpace = SRGBColorSpace;
+    tex.anisotropy = 8;
+    return tex;
+  }, []);
 
   const legH = DESK.top - DESK.floor - 0.06;
   const legX = DESK.width / 2 - 0.12;
@@ -63,7 +74,7 @@ export default function Room({ switchLabel }: { switchLabel: string }) {
         ))
       )}
 
-      {/* desk mat */}
+      {/* desk mat: white with an ink samurai print */}
       <RoundedBox
         args={[2.0, 0.006, 0.6]}
         radius={0.003}
@@ -71,18 +82,12 @@ export default function Room({ switchLabel }: { switchLabel: string }) {
         position={[0.1, DESK.top + 0.003, 0.2]}
         receiveShadow
       >
-        <meshStandardMaterial color="#0c0c13" roughness={0.95} />
+        <meshStandardMaterial color="#1c1c20" roughness={0.95} />
       </RoundedBox>
-      {/* thin cyan border on the mat */}
-      {[
-        [0.1, 0.49, 2.0, 0.006],
-        [0.1, -0.09, 2.0, 0.006],
-      ].map(([x, z, w, d], i) => (
-        <mesh key={i} position={[x, DESK.top + 0.0068, z]}>
-          <boxGeometry args={[w, 0.001, d]} />
-          <meshBasicMaterial color={NEON.cyan} toneMapped={false} transparent opacity={0.55} />
-        </mesh>
-      ))}
+      <mesh position={[0.1, DESK.top + 0.0062, 0.2]} rotation-x={-Math.PI / 2} receiveShadow>
+        <planeGeometry args={[1.99, 0.59]} />
+        <meshStandardMaterial map={mat as Texture | null} roughness={0.95} />
+      </mesh>
 
       {/* room light switch on the wall */}
       <group position={[2.05, 0.55, -1.22]} {...switchHot}>

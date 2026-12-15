@@ -9,7 +9,10 @@ import { useSyncExternalStore } from "react";
  */
 
 /** Where the camera is looking. */
-export type Focus = "overview" | "monitor" | "folders" | "pc" | "shelf";
+export type Focus = "overview" | "monitor" | "folders" | "pc" | "shelf" | "door";
+
+export type Weather = "rain" | "clear" | "snow" | "storm";
+export const WEATHERS: Weather[] = ["rain", "clear", "snow", "storm"];
 
 /** What the side panel shows (null = closed). */
 export type Panel =
@@ -45,6 +48,10 @@ export type DeskState = {
   /** bumps on every camera move request, so "reset" works even when the
       focus did not change (e.g. after the visitor dragged the view) */
   camTick: number;
+  /** what the city outside the window looks like */
+  weather: Weather;
+  /** the sliding door on the right wall */
+  doorOpen: boolean;
 };
 
 const initial: DeskState = {
@@ -61,6 +68,8 @@ const initial: DeskState = {
   calendarPage: 0,
   ballKick: 0,
   camTick: 0,
+  weather: "rain",
+  doorOpen: false,
 };
 
 let state: DeskState = initial;
@@ -139,6 +148,21 @@ export const deskActions = {
   },
   openShelf() {
     deskStore.set((s) => ({ focus: "shelf", panel: null, interacted: true, camTick: s.camTick + 1 }));
+  },
+  /** Cycle the weather outside the window (or jump to one). */
+  setWeather(next?: Weather) {
+    deskStore.set((s) => ({
+      weather: next ?? WEATHERS[(WEATHERS.indexOf(s.weather) + 1) % WEATHERS.length],
+      interacted: true,
+    }));
+  },
+  /** Open the door and look at it, or close it and go back to the desk. */
+  toggleDoor() {
+    deskStore.set((s) =>
+      s.doorOpen
+        ? { doorOpen: false, focus: "overview", panel: null, interacted: true, camTick: s.camTick + 1 }
+        : { doorOpen: true, focus: "door", panel: null, interacted: true, camTick: s.camTick + 1 }
+    );
   },
   openContact() {
     deskStore.set((s) => ({ focus: "overview", panel: { kind: "contact" }, interacted: true, camTick: s.camTick + 1 }));
