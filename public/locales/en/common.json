@@ -83,11 +83,22 @@
       "ball": "Kick it",
       "freelance": "Hire me",
       "hobbies": "Hobbies",
-      "shelf": "Figure collection"
+      "shelf": "Figure collection",
+      "door": "Door",
+      "window": "Window: change the weather",
+      "me": "That's me: say hi"
     },
     "note": {
       "freelance": "OPEN TO\nFREELANCE\n:)",
       "hobbies": "soccer\ntennis\nvolleyball"
+    },
+    "door": "Door",
+    "weatherBtn": "Weather",
+    "weather": {
+      "rain": "Rain",
+      "clear": "Clear night",
+      "snow": "Snow",
+      "storm": "Storm"
     }
   }
 }

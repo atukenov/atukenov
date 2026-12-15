@@ -7,6 +7,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   FiBriefcase,
+  FiCloudLightning,
+  FiCloudRain,
+  FiCloudSnow,
+  FiMoon,
   FiCpu,
   FiFolder,
   FiHeadphones,
@@ -18,9 +22,17 @@ import {
   FiSun,
 } from "react-icons/fi";
 import { PiLampFill } from "react-icons/pi";
+import { BsDoorOpen } from "react-icons/bs";
 import DeskPanel from "./DeskPanel";
 import Scene, { type SceneLabels } from "./Scene";
-import { deskActions, deskStore, useDesk } from "./store";
+import { deskActions, deskStore, useDesk, type Weather } from "./store";
+
+const WEATHER_ICON: Record<Weather, React.ReactNode> = {
+  rain: <FiCloudRain />,
+  clear: <FiMoon />,
+  snow: <FiCloudSnow />,
+  storm: <FiCloudLightning />,
+};
 
 function HoverTag() {
   const hovered = useDesk((s) => s.hovered);
@@ -101,6 +113,12 @@ function Hud({ onClassic }: { onClassic: () => void }) {
         <HudButton onClick={deskActions.toggleLamp} label={t("desk.lamp")} icon={<PiLampFill />} active={s.lamp} />
         <HudButton onClick={deskActions.toggleRoomLights} label={t("desk.lights")} icon={<FiSun />} active={s.roomLights} />
         <HudButton onClick={deskActions.toggleMusic} label={t("desk.music")} icon={<FiHeadphones />} active={s.music} />
+        <HudButton
+          onClick={() => deskActions.setWeather()}
+          label={`${t("desk.weatherBtn")}: ${t(`desk.weather.${s.weather}`)}`}
+          icon={WEATHER_ICON[s.weather]}
+        />
+        <HudButton onClick={deskActions.toggleDoor} label={t("desk.door")} icon={<BsDoorOpen />} active={s.doorOpen} />
         <span className="w-px bg-white/15 mx-1 shrink-0" />
         <HudButton onClick={deskActions.reset} label={t("desk.reset")} icon={<FiRotateCcw />} />
         <HudButton onClick={onClassic} label={t("desk.classic")} icon={<FiLayout />} />
@@ -133,6 +151,9 @@ export default function DeskExperience({ onClassic }: { onClassic: () => void })
       headphones: t("desk.label.headphones"),
       ball: t("desk.label.ball"),
       shelf: t("desk.label.shelf"),
+      door: t("desk.label.door"),
+      window: t("desk.label.window"),
+      me: t("desk.label.me"),
       freelance: t("desk.label.freelance"),
       freelanceNote: t("desk.note.freelance"),
       hobbies: t("desk.label.hobbies"),

@@ -83,11 +83,22 @@
       "ball": "Пни мяч",
       "freelance": "Наймите меня",
       "hobbies": "Хобби",
-      "shelf": "Коллекция фигурок"
+      "shelf": "Коллекция фигурок",
+      "door": "Дверь",
+      "window": "Окно: сменить погоду",
+      "me": "Это я: напиши мне"
     },
     "note": {
       "freelance": "OPEN TO\nFREELANCE\n:)",
       "hobbies": "soccer\ntennis\nvolleyball"
+    },
+    "door": "Дверь",
+    "weatherBtn": "Погода",
+    "weather": {
+      "rain": "Дождь",
+      "clear": "Ясная ночь",
+      "snow": "Снег",
+      "storm": "Гроза"
     }
   }
 }

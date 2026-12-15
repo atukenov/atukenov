@@ -33,6 +33,9 @@ export type SceneLabels = {
   headphones: string;
   ball: string;
   shelf: string;
+  door: string;
+  window: string;
+  me: string;
   freelance: string;
   freelanceNote: string;
   hobbies: string;
@@ -45,6 +48,8 @@ const SHOTS: Record<Exclude<Focus, "monitor" | "shelf">, Shot> = {
   overview: { pos: [0.3, 1.7, 3.75], target: [0, 0.6, -0.2] },
   folders: { pos: [-0.35, 1.35, 2.1], target: [-1.0, 0.22, -0.2] },
   pc: { pos: [0.25, 1.25, 2.2], target: [1.25, 0.45, -0.3] },
+  // stand in the room and look through the open door on the right wall
+  door: { pos: [-0.75, 0.55, 1.55], target: [2.6, -0.3, 0.9] },
 };
 
 const UP = new Vector3(0, 1, 0);
@@ -131,6 +136,27 @@ function CameraRig() {
   return null;
 }
 
+function Controls() {
+  // the door is on the side wall, so that shot needs a wider swing
+  const wide = useDesk((s) => s.focus === "door");
+  return (
+    <OrbitControls
+      makeDefault
+      enablePan={false}
+      enableDamping
+      dampingFactor={0.08}
+      rotateSpeed={0.6}
+      zoomSpeed={0.7}
+      minDistance={0.6}
+      maxDistance={9}
+      minPolarAngle={0.25}
+      maxPolarAngle={1.45}
+      minAzimuthAngle={wide ? -1.75 : -1.1}
+      maxAzimuthAngle={1.1}
+    />
+  );
+}
+
 function Lights() {
   const ambient = useRef<AmbientLight>(null);
   const hemi = useRef<HemisphereLight>(null);
@@ -161,23 +187,10 @@ export default function Scene({ content, labels }: { content: Content; labels: S
       <fog attach="fog" args={["#07070d", 7, 16]} />
       <Lights />
       <CameraRig />
-      <OrbitControls
-        makeDefault
-        enablePan={false}
-        enableDamping
-        dampingFactor={0.08}
-        rotateSpeed={0.6}
-        zoomSpeed={0.7}
-        minDistance={0.6}
-        maxDistance={9}
-        minPolarAngle={0.25}
-        maxPolarAngle={1.45}
-        minAzimuthAngle={-1.1}
-        maxAzimuthAngle={1.1}
-      />
+      <Controls />
 
       <Room switchLabel={labels.lightSwitch} />
-      <Walls />
+      <Walls labels={{ door: labels.door, window: labels.window, me: labels.me }} />
       <Figures label={labels.shelf} />
       <Monitor
         label={labels.monitor}

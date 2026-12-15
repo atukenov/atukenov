@@ -238,19 +238,32 @@ export function Headphones({ label }: { label: string }) {
   return (
     <group position={[0.6, 0, -0.1]} rotation-y={-0.5} {...hot}>
       <group ref={group}>
-        {/* headband lying on the desk */}
+        {/* steel headband with the elastic "ski goggle" strap under it */}
         <mesh position={[0, 0.02, 0]} rotation-x={-Math.PI / 2}>
-          <torusGeometry args={[0.1, 0.014, 8, 28, Math.PI]} />
-          <meshStandardMaterial color="#17171f" roughness={0.5} />
+          <torusGeometry args={[0.11, 0.006, 8, 32, Math.PI]} />
+          <meshStandardMaterial color="#2a2b32" metalness={0.9} roughness={0.3} />
         </mesh>
-        {[-1, 1].map((s) => (
-          <group key={s} position={[s * 0.1, 0.03, 0.0]}>
-            <mesh rotation-z={Math.PI / 2}>
-              <cylinderGeometry args={[0.048, 0.048, 0.04, 24]} />
-              <meshStandardMaterial color="#1c1c26" metalness={0.5} roughness={0.35} />
+        <mesh position={[0, 0.017, 0.012]} rotation-x={-Math.PI / 2} scale={[1, 1, 0.35]}>
+          <torusGeometry args={[0.092, 0.012, 6, 32, Math.PI]} />
+          <meshStandardMaterial color="#1a1a1f" roughness={0.9} />
+        </mesh>
+        {[-1, 1].map((sd) => (
+          <group key={sd} position={[sd * 0.105, 0.042, 0.0]}>
+            {/* oval earcup with a cushion and an RGB ring on the outside */}
+            <mesh rotation-z={Math.PI / 2} scale={[1, 1, 1.3]}>
+              <cylinderGeometry args={[0.042, 0.042, 0.034, 28]} />
+              <meshStandardMaterial color="#17171c" metalness={0.4} roughness={0.45} />
             </mesh>
-            <mesh position={[s * 0.021, 0, 0]} rotation-y={(s * Math.PI) / 2} material={glow}>
-              <ringGeometry args={[0.028, 0.036, 24]} />
+            <mesh position={[-sd * 0.02, 0, 0]} rotation-z={Math.PI / 2} scale={[1, 1, 1.3]}>
+              <cylinderGeometry args={[0.04, 0.04, 0.012, 28]} />
+              <meshStandardMaterial color="#0c0c10" roughness={0.95} />
+            </mesh>
+            <mesh position={[sd * 0.0175, 0, 0]} rotation-y={(sd * Math.PI) / 2} scale={[1.3, 1, 1]}>
+              <circleGeometry args={[0.03, 28]} />
+              <meshStandardMaterial color="#25262d" metalness={0.8} roughness={0.3} />
+            </mesh>
+            <mesh position={[sd * 0.018, 0, 0]} rotation-y={(sd * Math.PI) / 2} scale={[1.3, 1, 1]} material={glow}>
+              <ringGeometry args={[0.031, 0.037, 28]} />
             </mesh>
           </group>
         ))}
