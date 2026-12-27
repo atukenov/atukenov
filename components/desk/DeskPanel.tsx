@@ -46,6 +46,7 @@ function ProjectView({ index }: { index: number }) {
         ))}
       </ul>
       <div className="flex flex-wrap gap-3">
+        {p.live && (
         <a
           href={p.live}
           target="_blank"
@@ -54,6 +55,7 @@ function ProjectView({ index }: { index: number }) {
         >
           {t("Live project")} <BsArrowUpRight />
         </a>
+        )}
         {p.github && (
           <a
             href={p.github}

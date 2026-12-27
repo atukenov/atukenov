@@ -76,6 +76,7 @@ const Work = () => {
               {/* buttons */}
               <div className="flex items-center gap-4">
                 {/* live project button */}
+                {project.live && (
                 <a
                   href={project.live}
                   target="_blank"
@@ -95,6 +96,7 @@ const Work = () => {
                     </Tooltip>
                   </TooltipProvider>
                 </a>
+                )}
                 {/* github project button */}
                 {project.github && (
                   <a

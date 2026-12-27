@@ -13,7 +13,8 @@ export type Project = {
   description: string;
   stack: string[];
   image: string;
-  live: string;
+  /** omit when there is no public link yet */
+  live?: string;
   /** omit when the repo is private */
   github?: string;
 };
