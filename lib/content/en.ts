@@ -47,6 +47,40 @@ export const content: Content = {
     },
     {
       num: "02",
+      category: "🥷 Paddock",
+      title: "desktop app",
+      description:
+        "A Windows desktop organizer 🗂️ — fences group your files and apps, folder fences tidy files into real folders with undo, and auto-sort rules place items by type. Guarded by an animated samurai who draws his sword, breathes fire 🔥 and opens your launcher.",
+      stack: [".NET", "WPF", "C#", "Windows 10/11"],
+      image: "/assets/work/paddock.jpg",
+      // Steam / Microsoft Store release is being prepared: add the store link once it is live
+      live: undefined,
+      github: undefined,
+    },
+    {
+      num: "03",
+      category: "🌙 Ailu",
+      title: "mobile app",
+      description:
+        "A gamified app for couples in Kazakhstan 💞 — one small shared thing to do each day, a shared memory of everything done, goals, achievements, and a moon that fills as the couple grows together. RU/KK.",
+      stack: ["React Native", "Expo", ".NET 10", "PostgreSQL"],
+      image: "/assets/work/ailu.jpg",
+      live: "https://ailu-weld.vercel.app/",
+      github: "https://github.com/atukenov/ailu",
+    },
+    {
+      num: "04",
+      category: "💧 Zerox",
+      title: "mobile app",
+      description:
+        "A daily helper for people with diabetes in Kazakhstan 🩸 — diary, bolus calculator, carb and bread-unit counting (including from a photo), analytics with a PDF report for the doctor, and lessons in RU/KK/EN. In development.",
+      stack: ["React Native", "Expo", "TypeScript", "Supabase"],
+      image: "/assets/work/zerox.png",
+      live: undefined,
+      github: undefined,
+    },
+    {
+      num: "05",
       category: "🎟️ Love Airlines",
       title: "fullstack",
       description:
@@ -56,28 +90,6 @@ export const content: Content = {
       live: "https://ticket-topaz-two.vercel.app/",
       // TODO(owner): set the real repo URL, or leave undefined to hide the GitHub button
       github: undefined,
-    },
-    {
-      num: "03",
-      category: "💎 DMD Project",
-      title: "fullstack",
-      description:
-        "A smart platform for local businesses in Atyrau — manage bookings, clients, payments (Kaspi), and notifications with ease. Simple, transparent, and sharp like a diamond ✨.",
-      stack: ["Next.js", "Tailwind CSS", "Node.js", "MongoDB", "Telegram API"],
-      image: "/assets/work/thumb2.png",
-      live: "https://dmd-project-ten.vercel.app/dashboard",
-      github: "https://github.com/atukenov/dmd-project",
-    },
-    {
-      num: "04",
-      category: "Kezdesu 🤝📍",
-      title: "fullstack",
-      description:
-        "A friendly meet-up platform for people in Atyrau to connect, create events, and chat in groups 🧑‍🤝‍🧑✨. Built with clean UI and smooth mobile-first experience 📱.",
-      stack: ["Next.js", "Tailwind CSS", "Node.js", "MongoDB"],
-      image: "/assets/work/thumb3.png",
-      live: "https://kezdesu-1y4q.vercel.app/",
-      github: "https://github.com/atukenov/kezdesu",
     },
   ],
 

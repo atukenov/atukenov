@@ -46,6 +46,39 @@ export const content: Content = {
     },
     {
       num: "02",
+      category: "🥷 Paddock",
+      title: "desktop app",
+      description:
+        "Органайзер рабочего стола для Windows 🗂️ — «заборы» группируют файлы и приложения, папки-заборы раскладывают файлы по настоящим папкам с отменой, а правила автосортировки расставляют всё по типам. Охраняет стол анимированный самурай: выхватывает меч, дышит огнём 🔥 и открывает лаунчер.",
+      stack: [".NET", "WPF", "C#", "Windows 10/11"],
+      image: "/assets/work/paddock.jpg",
+      live: undefined,
+      github: undefined,
+    },
+    {
+      num: "03",
+      category: "🌙 Ailu",
+      title: "mobile app",
+      description:
+        "Игровое приложение для пар в Казахстане 💞 — одно небольшое общее дело в день, общая память обо всём пройденном, цели, достижения и луна, которая наполняется светом по мере того, как пара идёт дальше вместе. RU/KK.",
+      stack: ["React Native", "Expo", ".NET 10", "PostgreSQL"],
+      image: "/assets/work/ailu.jpg",
+      live: "https://ailu-weld.vercel.app/",
+      github: "https://github.com/atukenov/ailu",
+    },
+    {
+      num: "04",
+      category: "💧 Zerox",
+      title: "mobile app",
+      description:
+        "Ежедневный помощник для людей с диабетом в Казахстане 🩸 — дневник, калькулятор болюса, подсчёт углеводов и ХЕ (в т. ч. по фото), аналитика и PDF-отчёт для врача, обучение на рус/каз/англ. В разработке.",
+      stack: ["React Native", "Expo", "TypeScript", "Supabase"],
+      image: "/assets/work/zerox.png",
+      live: undefined,
+      github: undefined,
+    },
+    {
+      num: "05",
       category: "🎟️ Love Airlines",
       title: "fullstack",
       description:
@@ -54,28 +87,6 @@ export const content: Content = {
       image: "/assets/work/thumb1.png",
       live: "https://ticket-topaz-two.vercel.app/",
       github: undefined,
-    },
-    {
-      num: "03",
-      category: "💎 DMD Project",
-      title: "fullstack",
-      description:
-        "Умная платформа для локального бизнеса в Атырау — бронирования, клиенты, платежи (Kaspi) и уведомления в одном месте. Просто, прозрачно и чётко, как бриллиант ✨.",
-      stack: ["Next.js", "Tailwind CSS", "Node.js", "MongoDB", "Telegram API"],
-      image: "/assets/work/thumb2.png",
-      live: "https://dmd-project-ten.vercel.app/dashboard",
-      github: "https://github.com/atukenov/dmd-project",
-    },
-    {
-      num: "04",
-      category: "Kezdesu 🤝📍",
-      title: "fullstack",
-      description:
-        "Дружелюбная платформа для встреч: люди в Атырау знакомятся, создают события и общаются в группах 🧑‍🤝‍🧑✨. Чистый интерфейс и плавный mobile-first опыт 📱.",
-      stack: ["Next.js", "Tailwind CSS", "Node.js", "MongoDB"],
-      image: "/assets/work/thumb3.png",
-      live: "https://kezdesu-1y4q.vercel.app/",
-      github: "https://github.com/atukenov/kezdesu",
     },
   ],
 
